@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+<h2>Computer List</h2>
+
+<a href="/add">Add Computer</a>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Computer No</th>
+<th>Model</th>
+<th>QR</th>
+</tr>
+
+{% for c in computers %}
+
+<tr>
+<td>{{c.id}}</td>
+<td>{{c.computer_no}}</td>
+<td>{{c.model}}</td>
+<td><img src="/{{c.qr}}" width="80"></td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

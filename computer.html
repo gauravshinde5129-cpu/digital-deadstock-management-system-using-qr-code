@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Computer Information</title>
+
+<link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Computer Information : {{data.computer_no}}</h2>
+
+<table>
+
+<tr>
+<td>Model</td>
+<td>{{data.model}}</td>
+</tr>
+
+<tr>
+<td>CPU No</td>
+<td>{{data.cpu_no}}</td>
+</tr>
+
+<tr>
+<td>Processor</td>
+<td>{{data.processor}}</td>
+</tr>
+
+<tr>
+<td>CPU Serial</td>
+<td>{{data.cpu_serial}}</td>
+</tr>
+
+<tr>
+<td>CPU Status</td>
+<td>{{data.cpu_status}}</td>
+</tr>
+
+<tr>
+<td>Monitor No</td>
+<td>{{data.monitor_no}}</td>
+</tr>
+
+<tr>
+<td>Monitor Serial</td>
+<td>{{data.monitor_serial}}</td>
+</tr>
+
+<tr>
+<td>Monitor Status</td>
+<td>{{data.monitor_status}}</td>
+</tr>
+
+<tr>
+<td>Location</td>
+<td>{{data.location}}</td>
+</tr>
+
+<tr>
+<td>Purchase Year</td>
+<td>{{data.purchase_year}}</td>
+</tr>
+
+<tr>
+<td>Supplier</td>
+<td>{{data.supplier}}</td>
+</tr>
+
+<tr>
+<td>Deadstock Page</td>
+<td>{{data.deadstock_page}}</td>
+</tr>
+
+</table>
+
+<h3>Deadstock Document</h3>
+
+<img src="/{{data.image}}" width="300">
+
+<br><br>
+
+<button onclick="window.print()">Print Information</button>
+
+</div>
+
+</body>
+</html>
