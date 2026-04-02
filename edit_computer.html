@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Computer - Digital Deadstock System</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <div class="top-bar">
+    <a href="/computer/{{data.id}}" class="back-btn">&#8592;</a>
+    <span class="page-title">Edit Computer</span>
+  </div>
+
+  <!-- QR code notice -->
+  <div class="edit-notice">
+    &#128273; QR code will <strong>not change</strong> after editing — existing QR stickers remain valid.
+  </div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="flash flash-{{ category }}" style="margin: 0 16px 4px;">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  <div class="form-wrap">
+
+    <form method="POST" enctype="multipart/form-data">
+
+      <p class="form-section-title">CPU Details</p>
+
+      <div class="form-group">
+        <label for="computer_no">Computer No</label>
+        <input id="computer_no" name="computer_no" value="{{data.computer_no}}" required>
+      </div>
+
+      <div class="form-group">
+        <label for="model">Model</label>
+        <input id="model" name="model" value="{{data.model}}" required>
+      </div>
+
+      <div class="form-group">
+        <label for="cpu_no">CPU No</label>
+        <input id="cpu_no" name="cpu_no" value="{{data.cpu_no}}" required>
+      </div>
+
+      <div class="form-group">
+        <label for="processor">Processor</label>
+        <input id="processor" name="processor" value="{{data.processor}}" required>
+      </div>
+
+      <div class="form-group">
+        <label for="cpu_serial">CPU Serial No.</label>
+        <input id="cpu_serial" name="cpu_serial" value="{{data.cpu_serial}}" required>
+      </div>
+
+      <div class="form-group">
+        <label for="cpu_status">CPU Status</label>
+        <select id="cpu_status" name="cpu_status" required>
+          <option value="">-- Select --</option>
+          <option value="working"  {% if data.cpu_status == 'working'  %}selected{% endif %}>Working</option>
+          <option value="dead"     {% if data.cpu_status == 'dead'     %}selected{% endif %}>Dead</option>
+          <option value="repair"   {% if data.cpu_status == 'repair'   %}selected{% endif %}>Under Repair</option>
+        </select>
+      </div>
+
+      <p class="form-section-title">Monitor Details</p>
+
+      <div class="form-group">
+        <label for="monitor_no">Monitor No.</label>
+        <input id="monitor_no" name="monitor_no" value="{{data.monitor_no}}" required>
+      </div>
+
+      <div class="form-group">
+        <label for="monitor_serial">Monitor Serial No.</label>
+        <input id="monitor_serial" name="monitor_serial" value="{{data.monitor_serial}}" required>
+      </div>
+
+      <div class="form-group">
+        <label for="monitor_status">Monitor Status</label>
+        <select id="monitor_status" name="monitor_status" required>
+          <option value="">-- Select --</option>
+          <option value="working"  {% if data.monitor_status == 'working'  %}selected{% endif %}>Working</option>
+          <option value="dead"     {% if data.monitor_status == 'dead'     %}selected{% endif %}>Dead</option>
+          <option value="repair"   {% if data.monitor_status == 'repair'   %}selected{% endif %}>Under Repair</option>
+        </select>
+      </div>
+
+      <p class="form-section-title">Location &amp; Purchase</p>
+
+      <div class="form-group">
+        <label for="location">Location</label>
+        <input id="location" name="location" value="{{data.location}}" required>
+      </div>
+
+      <div class="form-group">
+        <label for="purchase_year">Purchase Year</label>
+        <input id="purchase_year" name="purchase_year" value="{{data.purchase_year}}" required>
+      </div>
+
+      <div class="form-group">
+        <label for="supplier">Supplier</label>
+        <input id="supplier" name="supplier" value="{{data.supplier}}" required>
+      </div>
+
+      <p class="form-section-title">Deadstock Info</p>
+
+      <div class="form-group">
+        <label for="deadstock_page">Deadstock Pg No.</label>
+        <input id="deadstock_page" name="deadstock_page" value="{{data.deadstock_page}}" required>
+      </div>
+
+      <div class="form-group">
+        <label for="remark">Remark</label>
+        <textarea id="remark" name="remark">{{data.remark or ''}}</textarea>
+      </div>
+
+      <button type="submit" class="btn-submit btn-save-edit">&#10003; Save Changes</button>
+
+    </form>
+
+  </div>
+</div>
+
+</body>
+</html>
